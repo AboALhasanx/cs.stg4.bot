@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 baseline_main.py
 baseline_config.py
+.coverage
+htmlcov/
+.pytest_cache/
+.venv/

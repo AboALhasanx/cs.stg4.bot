@@ -34,11 +34,11 @@ file_path = 'terms_cmd2values.json'
 commands_file_path = 'terms_btn2cmd.json'
 
 def load_data(file_path):
-    with open(file_path, 'r') as file:
+    with open(file_path, 'r', encoding='utf-8') as file:
         return json.load(file)
 
 def load_commands():
-    with open(commands_file_path, 'r') as file:
+    with open(commands_file_path, 'r', encoding='utf-8') as file:
         return json.load(file)
 
 #----------------------------------------

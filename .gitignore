@@ -10,3 +10,4 @@ htmlcov/
 .vercel/
 .vercel
 *.egg-info/
+.env.local

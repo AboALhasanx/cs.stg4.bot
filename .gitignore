@@ -7,3 +7,6 @@ baseline_config.py
 htmlcov/
 .pytest_cache/
 .venv/
+.vercel/
+.vercel
+*.egg-info/

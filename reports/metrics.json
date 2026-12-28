@@ -1,0 +1,595 @@
+{
+  "generated_at": "2026-12-28T14:30:50.980646+00:00",
+  "baseline": {
+    "label": "baseline",
+    "files": [
+      "baseline/main.py",
+      "baseline/global_vars.py",
+      "baseline/term1_keyboard.py",
+      "baseline/term2_keyboard.py"
+    ],
+    "totals": {
+      "files": 4,
+      "loc": 790,
+      "sloc": 667,
+      "lloc": 516,
+      "comments": 22,
+      "blanks": 101,
+      "functions": 89,
+      "top_level_or_nested_functions": 89,
+      "cyclomatic_total": 98,
+      "cyclomatic_avg": 1.5806451612903225,
+      "cyclomatic_max": 9,
+      "cyclomatic_max_at": "baseline/main.py:get_file_command",
+      "cognitive_total": 44,
+      "cognitive_avg": 0.4943820224719101,
+      "cognitive_max": 15,
+      "cognitive_max_at": "baseline/main.py:get_file_command",
+      "maintainability_index_avg": 86.2925,
+      "maintainability_index_weighted": 79.12020989505247,
+      "maintainability_rank": "A"
+    },
+    "duplication": {
+      "duplicate_function_groups": 8,
+      "functions_in_duplicate_groups": 69,
+      "duplicated_sloc": 414,
+      "function_sloc_total": 601,
+      "duplicated_sloc_percent": 68.88519134775375,
+      "examples": [
+        {
+          "count": 22,
+          "sloc_per_copy": 4,
+          "names": [
+            "baseline/main.py:to_term1_menu",
+            "baseline/main.py:redirect",
+            "baseline/main.py:redirect",
+            "baseline/main.py:redirect",
+            "baseline/main.py:redirect",
+            "baseline/main.py:redirect"
+          ],
+          "sample": "to_term1_menu"
+        },
+        {
+          "count": 22,
+          "sloc_per_copy": 2,
+          "names": [
+            "baseline/main.py:to_term1_menu.respond",
+            "baseline/main.py:redirect.respond",
+            "baseline/main.py:redirect.respond",
+            "baseline/main.py:redirect.respond",
+            "baseline/main.py:redirect.respond",
+            "baseline/main.py:redirect.respond"
+          ],
+          "sample": "to_term1_menu.respond"
+        },
+        {
+          "count": 8,
+          "sloc_per_copy": 16,
+          "names": [
+            "baseline/term1_keyboard.py:algo_theo_buttons",
+            "baseline/term1_keyboard.py:operation_systems_theo_buttons",
+            "baseline/term1_keyboard.py:image_process_theo_buttons",
+            "baseline/term1_keyboard.py:dis_systems_theo_buttons",
+            "baseline/term2_keyboard.py:cloud_computing_theo_buttons",
+            "baseline/term2_keyboard.py:design_and_analyze_systems_theo_buttons"
+          ],
+          "sample": "algo_theo_buttons"
+        },
+        {
+          "count": 6,
+          "sloc_per_copy": 13,
+          "names": [
+            "baseline/term1_keyboard.py:web_prog_buttons",
+            "baseline/term1_keyboard.py:operation_systems_lab_buttons",
+            "baseline/term1_keyboard.py:image_process_lab_buttons",
+            "baseline/term2_keyboard.py:cloud_computing_lab_buttons",
+            "baseline/term2_keyboard.py:mobile_applications_lab_buttons",
+            "baseline/term2_keyboard.py:english_buttons"
+          ],
+          "sample": "web_prog_buttons"
+        },
+        {
+          "count": 5,
+          "sloc_per_copy": 12,
+          "names": [
+            "baseline/term1_keyboard.py:algo_lab_buttons",
+            "baseline/term1_keyboard.py:computer_security_lab_buttons",
+            "baseline/term1_keyboard.py:dis_systems_lab_buttons",
+            "baseline/term2_keyboard.py:design_and_analyze_systems_lab_buttons",
+            "baseline/term2_keyboard.py:iot_lab_buttons"
+          ],
+          "sample": "algo_lab_buttons"
+        },
+        {
+          "count": 2,
+          "sloc_per_copy": 4,
+          "names": [
+            "baseline/main.py:redirect",
+            "baseline/main.py:redirect"
+          ],
+          "sample": "redirect"
+        },
+        {
+          "count": 2,
+          "sloc_per_copy": 2,
+          "names": [
+            "baseline/main.py:redirect.respond",
+            "baseline/main.py:redirect.respond"
+          ],
+          "sample": "redirect.respond"
+        },
+        {
+          "count": 2,
+          "sloc_per_copy": 2,
+          "names": [
+            "baseline/main.py:respond_to_rating",
+            "baseline/main.py:return_to_main_menu.respond"
+          ],
+          "sample": "respond_to_rating"
+        }
+      ]
+    },
+    "coupling": {
+      "modules": 4,
+      "internal_import_edges": 5,
+      "total_import_statements": 14,
+      "avg_fan_out": 1.25,
+      "avg_fan_in": 1.25,
+      "max_fan_in": 3,
+      "max_fan_in_modules": [
+        "global_vars"
+      ],
+      "avg_instability": 0.5,
+      "external_imports": {
+        "json": 1,
+        "random": 2,
+        "telebot": 3
+      },
+      "per_module": {
+        "global_vars": {
+          "fan_in": 3,
+          "fan_out": 0,
+          "instability": 0.0
+        },
+        "main": {
+          "fan_in": 0,
+          "fan_out": 3,
+          "instability": 1.0
+        },
+        "term1_keyboard": {
+          "fan_in": 1,
+          "fan_out": 1,
+          "instability": 0.5
+        },
+        "term2_keyboard": {
+          "fan_in": 1,
+          "fan_out": 1,
+          "instability": 0.5
+        }
+      }
+    },
+    "per_file": [
+      {
+        "file": "baseline/main.py",
+        "loc": 329,
+        "sloc": 254,
+        "lloc": 268,
+        "comments": 32,
+        "blanks": 59,
+        "functions": 65,
+        "avg_cc": 1.394736842105263,
+        "max_cc": 9,
+        "cognitive_total": 23,
+        "cognitive_max": 15,
+        "maintainability_index": 45.17,
+        "mi_rank": "A"
+      },
+      {
+        "file": "baseline/global_vars.py",
+        "loc": 67,
+        "sloc": 54,
+        "lloc": 39,
+        "comments": 12,
+        "blanks": 7,
+        "functions": 0,
+        "avg_cc": 0.0,
+        "max_cc": 0,
+        "cognitive_total": 0,
+        "cognitive_max": 0,
+        "maintainability_index": 100.0,
+        "mi_rank": "A"
+      },
+      {
+        "file": "baseline/term1_keyboard.py",
+        "loc": 202,
+        "sloc": 184,
+        "lloc": 105,
+        "comments": 0,
+        "blanks": 18,
+        "functions": 12,
+        "avg_cc": 1.9166666666666667,
+        "max_cc": 2,
+        "cognitive_total": 11,
+        "cognitive_max": 1,
+        "maintainability_index": 100.0,
+        "mi_rank": "A"
+      },
+      {
+        "file": "baseline/term2_keyboard.py",
+        "loc": 192,
+        "sloc": 175,
+        "lloc": 104,
+        "comments": 0,
+        "blanks": 17,
+        "functions": 12,
+        "avg_cc": 1.8333333333333333,
+        "max_cc": 2,
+        "cognitive_total": 10,
+        "cognitive_max": 1,
+        "maintainability_index": 100.0,
+        "mi_rank": "A"
+      }
+    ]
+  },
+  "new": {
+    "label": "new",
+    "files": [
+      "app.py",
+      "polling.py",
+      "api/index.py",
+      "csbot/__init__.py",
+      "csbot/config.py",
+      "csbot/data_io.py",
+      "csbot/engine.py",
+      "csbot/errors.py",
+      "csbot/keyboards.py",
+      "csbot/logging_config.py",
+      "csbot/membership.py",
+      "csbot/webhook.py"
+    ],
+    "totals": {
+      "files": 12,
+      "loc": 1717,
+      "sloc": 1382,
+      "lloc": 1023,
+      "comments": 48,
+      "blanks": 246,
+      "functions": 76,
+      "top_level_or_nested_functions": 76,
+      "cyclomatic_total": 349,
+      "cyclomatic_avg": 5.057971014492754,
+      "cyclomatic_max": 41,
+      "cyclomatic_max_at": "csbot/data_io.py:validate_catalog",
+      "cognitive_total": 316,
+      "cognitive_avg": 4.157894736842105,
+      "cognitive_max": 38,
+      "cognitive_max_at": "csbot/data_io.py:validate_catalog",
+      "maintainability_index_avg": 65.21916666666667,
+      "maintainability_index_weighted": 34.96350940665702,
+      "maintainability_rank": "A"
+    },
+    "duplication": {
+      "duplicate_function_groups": 1,
+      "functions_in_duplicate_groups": 2,
+      "duplicated_sloc": 6,
+      "function_sloc_total": 1321,
+      "duplicated_sloc_percent": 0.45420136260408783,
+      "examples": [
+        {
+          "count": 2,
+          "sloc_per_copy": 3,
+          "names": [
+            "csbot/membership.py:MembershipChecker.clear_cache",
+            "csbot/webhook.py:UpdateDeduplicator.clear"
+          ],
+          "sample": "MembershipChecker.clear_cache"
+        }
+      ]
+    },
+    "coupling": {
+      "modules": 12,
+      "internal_import_edges": 16,
+      "total_import_statements": 67,
+      "avg_fan_out": 1.3333333333333333,
+      "avg_fan_in": 1.3333333333333333,
+      "max_fan_in": 3,
+      "max_fan_in_modules": [
+        "csbot.config",
+        "csbot.logging_config"
+      ],
+      "avg_instability": 0.4041666666666666,
+      "external_imports": {
+        "__future__": 9,
+        "collections": 1,
+        "concurrent": 1,
+        "dataclasses": 3,
+        "datetime": 1,
+        "dotenv": 1,
+        "enum": 1,
+        "flask": 1,
+        "hmac": 1,
+        "json": 2,
+        "logging": 4,
+        "os": 1,
+        "pathlib": 3,
+        "random": 1,
+        "re": 1,
+        "sys": 2,
+        "telebot": 5,
+        "threading": 3,
+        "time": 3,
+        "typing": 7
+      },
+      "per_module": {
+        "api.index": {
+          "fan_in": 0,
+          "fan_out": 1,
+          "instability": 1.0
+        },
+        "app": {
+          "fan_in": 0,
+          "fan_out": 1,
+          "instability": 1.0
+        },
+        "csbot": {
+          "fan_in": 0,
+          "fan_out": 0,
+          "instability": 0.0
+        },
+        "csbot.config": {
+          "fan_in": 3,
+          "fan_out": 0,
+          "instability": 0.0
+        },
+        "csbot.data_io": {
+          "fan_in": 2,
+          "fan_out": 0,
+          "instability": 0.0
+        },
+        "csbot.engine": {
+          "fan_in": 2,
+          "fan_out": 6,
+          "instability": 0.75
+        },
+        "csbot.errors": {
+          "fan_in": 2,
+          "fan_out": 0,
+          "instability": 0.0
+        },
+        "csbot.keyboards": {
+          "fan_in": 1,
+          "fan_out": 0,
+          "instability": 0.0
+        },
+        "csbot.logging_config": {
+          "fan_in": 3,
+          "fan_out": 0,
+          "instability": 0.0
+        },
+        "csbot.membership": {
+          "fan_in": 1,
+          "fan_out": 1,
+          "instability": 0.5
+        },
+        "csbot.webhook": {
+          "fan_in": 2,
+          "fan_out": 3,
+          "instability": 0.6
+        },
+        "polling": {
+          "fan_in": 0,
+          "fan_out": 4,
+          "instability": 1.0
+        }
+      }
+    },
+    "per_file": [
+      {
+        "file": "app.py",
+        "loc": 9,
+        "sloc": 1,
+        "lloc": 2,
+        "comments": 1,
+        "blanks": 2,
+        "functions": 0,
+        "avg_cc": 0.0,
+        "max_cc": 0,
+        "cognitive_total": 0,
+        "cognitive_max": 0,
+        "maintainability_index": 100.0,
+        "mi_rank": "A"
+      },
+      {
+        "file": "polling.py",
+        "loc": 38,
+        "sloc": 24,
+        "lloc": 27,
+        "comments": 1,
+        "blanks": 9,
+        "functions": 1,
+        "avg_cc": 3.0,
+        "max_cc": 3,
+        "cognitive_total": 2,
+        "cognitive_max": 2,
+        "maintainability_index": 88.65,
+        "mi_rank": "A"
+      },
+      {
+        "file": "api/index.py",
+        "loc": 10,
+        "sloc": 6,
+        "lloc": 7,
+        "comments": 2,
+        "blanks": 3,
+        "functions": 0,
+        "avg_cc": 0.0,
+        "max_cc": 0,
+        "cognitive_total": 0,
+        "cognitive_max": 0,
+        "maintainability_index": 98.44,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/__init__.py",
+        "loc": 4,
+        "sloc": 2,
+        "lloc": 3,
+        "comments": 1,
+        "blanks": 1,
+        "functions": 0,
+        "avg_cc": 0.0,
+        "max_cc": 0,
+        "cognitive_total": 0,
+        "cognitive_max": 0,
+        "maintainability_index": 100.0,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/config.py",
+        "loc": 162,
+        "sloc": 123,
+        "lloc": 104,
+        "comments": 6,
+        "blanks": 30,
+        "functions": 4,
+        "avg_cc": 9.0,
+        "max_cc": 19,
+        "cognitive_total": 33,
+        "cognitive_max": 19,
+        "maintainability_index": 47.13,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/data_io.py",
+        "loc": 371,
+        "sloc": 309,
+        "lloc": 218,
+        "comments": 6,
+        "blanks": 56,
+        "functions": 17,
+        "avg_cc": 6.6875,
+        "max_cc": 41,
+        "cognitive_total": 98,
+        "cognitive_max": 38,
+        "maintainability_index": 13.45,
+        "mi_rank": "B"
+      },
+      {
+        "file": "csbot/engine.py",
+        "loc": 548,
+        "sloc": 463,
+        "lloc": 300,
+        "comments": 51,
+        "blanks": 54,
+        "functions": 25,
+        "avg_cc": 4.5,
+        "max_cc": 17,
+        "cognitive_total": 93,
+        "cognitive_max": 18,
+        "maintainability_index": 24.27,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/errors.py",
+        "loc": 92,
+        "sloc": 72,
+        "lloc": 66,
+        "comments": 6,
+        "blanks": 17,
+        "functions": 5,
+        "avg_cc": 5.8,
+        "max_cc": 13,
+        "cognitive_total": 27,
+        "cognitive_max": 12,
+        "maintainability_index": 51.58,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/keyboards.py",
+        "loc": 22,
+        "sloc": 12,
+        "lloc": 14,
+        "comments": 2,
+        "blanks": 8,
+        "functions": 2,
+        "avg_cc": 3.0,
+        "max_cc": 4,
+        "cognitive_total": 3,
+        "cognitive_max": 3,
+        "maintainability_index": 100.0,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/logging_config.py",
+        "loc": 93,
+        "sloc": 74,
+        "lloc": 50,
+        "comments": 4,
+        "blanks": 16,
+        "functions": 5,
+        "avg_cc": 3.4,
+        "max_cc": 5,
+        "cognitive_total": 10,
+        "cognitive_max": 4,
+        "maintainability_index": 56.19,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/membership.py",
+        "loc": 138,
+        "sloc": 107,
+        "lloc": 90,
+        "comments": 15,
+        "blanks": 19,
+        "functions": 6,
+        "avg_cc": 5.5,
+        "max_cc": 15,
+        "cognitive_total": 25,
+        "cognitive_max": 12,
+        "maintainability_index": 53.81,
+        "mi_rank": "A"
+      },
+      {
+        "file": "csbot/webhook.py",
+        "loc": 230,
+        "sloc": 189,
+        "lloc": 142,
+        "comments": 11,
+        "blanks": 31,
+        "functions": 11,
+        "avg_cc": 1.6666666666666667,
+        "max_cc": 3,
+        "cognitive_total": 25,
+        "cognitive_max": 10,
+        "maintainability_index": 49.11,
+        "mi_rank": "A"
+      }
+    ]
+  },
+  "dependencies": {
+    "runtime_count": 3,
+    "runtime": [
+      "Flask",
+      "pyTelegramBotAPI",
+      "python-dotenv"
+    ],
+    "dev_count": 3,
+    "dev": [
+      "pytest",
+      "pytest-cov",
+      "radon"
+    ],
+    "baseline_runtime_count": 1,
+    "baseline_runtime": [
+      "pyTelegramBotAPI==4.21.0 (from git commit d9debf3)"
+    ]
+  },
+  "coverage": {
+    "percent_covered": 93.28018223234623,
+    "covered_lines": 819,
+    "num_statements": 878,
+    "missing_lines": 59,
+    "excluded_lines": 8,
+    "report": "reports/coverage.json (pytest-cov)"
+  }
+}

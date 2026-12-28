@@ -1,0 +1,504 @@
+{
+  "generated_at": "2026-12-28T14:28:47.353865+00:00",
+  "environment": {
+    "python": "3.12.0",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "telebot_version": "4.33.0"
+  },
+  "methodology": {
+    "iterations_per_scenario": 30,
+    "local_iterations_per_scenario": 100,
+    "simulated_api_latency_ms": 10.0,
+    "warmup_iterations": 3,
+    "notes": [
+      "No real Telegram requests are made; both versions call the same in-memory mock.",
+      "Simulated E2E latency uses a fixed per-API-call sleep to model Telegram round-trip latency.",
+      "Local processing measurements use 0 ms mock latency.",
+      "Primary scenarios use a fresh user_id per operation so caches never hit for the new engine.",
+      "The membership_verification scenario uses an unsubscribed user sending /start (baseline short-circuits at the first channel; refactored engine checks all four concurrently to distinguish failure from non-membership).",
+      "Serverless cold start and real Telegram network latency are not measured by this script."
+    ]
+  },
+  "scenarios": {
+    "start_bot": {
+      "baseline": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 5.0,
+        "api_calls_breakdown_per_op": {
+          "get_chat_member": 4.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 54.26121666666101,
+          "p50": 54.18289999988701,
+          "p95": 55.171895000285076,
+          "p99": 56.29906099998152,
+          "min": 52.926100000149745,
+          "max": 56.69899999975314
+        },
+        "cpu_ms_per_op": 0.0,
+        "tracemalloc_peak_kib": 25.7880859375,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.1709149999987858,
+          "p50": 0.16069999992396333,
+          "p95": 0.20912499994665268,
+          "p99": 0.32606199941255914,
+          "min": 0.15530000018770806,
+          "max": 0.3322000002299319
+        },
+        "local_cpu_ms_per_op": 0.3125
+      },
+      "new": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 5.0,
+        "api_calls_breakdown_per_op": {
+          "get_chat_member": 4.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 22.6899266665896,
+          "p50": 22.601749999921594,
+          "p95": 23.182364999911442,
+          "p99": 23.419776999917303,
+          "min": 22.10209999975632,
+          "max": 23.50639999986015
+        },
+        "cpu_ms_per_op": 0.0,
+        "tracemalloc_peak_kib": 23.1640625,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.9237250000114727,
+          "p50": 0.8293000000776374,
+          "p95": 1.3690300000689604,
+          "p99": 1.5907010002956672,
+          "min": 0.5785000003015739,
+          "max": 1.6898000003493507
+        },
+        "local_cpu_ms_per_op": 1.09375
+      },
+      "comparison": {
+        "speedup_e2e": 2.3914231836879143,
+        "improvement_percent_e2e": 58.183896232959576,
+        "old_new_calls_per_op_ratio": 1.0
+      }
+    },
+    "open_subject_menu": {
+      "baseline": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 5.0,
+        "api_calls_breakdown_per_op": {
+          "get_chat_member": 4.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 53.93070666659696,
+          "p50": 53.81080000006477,
+          "p95": 54.773394999892844,
+          "p99": 57.935286999709206,
+          "min": 52.79249999966851,
+          "max": 59.16189999970811
+        },
+        "cpu_ms_per_op": 0.0,
+        "tracemalloc_peak_kib": 21.921875,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.17031900005349598,
+          "p50": 0.14465000003838213,
+          "p95": 0.303640000129235,
+          "p99": 0.3458900003988676,
+          "min": 0.13720000060857274,
+          "max": 0.37460000021383166
+        },
+        "local_cpu_ms_per_op": 0.3125
+      },
+      "new": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 5.0,
+        "api_calls_breakdown_per_op": {
+          "get_chat_member": 4.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 22.532836666717532,
+          "p50": 22.55624999952488,
+          "p95": 23.211880000235396,
+          "p99": 23.305917999887242,
+          "min": 21.37120000043069,
+          "max": 23.330799999712326
+        },
+        "cpu_ms_per_op": 0.5208333333333334,
+        "tracemalloc_peak_kib": 23.046875,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.9109250000346947,
+          "p50": 0.7993999997779611,
+          "p95": 1.3018349999128986,
+          "p99": 1.53517900001134,
+          "min": 0.6546000004163943,
+          "max": 1.592499999787833
+        },
+        "local_cpu_ms_per_op": 1.09375
+      },
+      "comparison": {
+        "speedup_e2e": 2.3934273107414,
+        "improvement_percent_e2e": 58.21891078487632,
+        "old_new_calls_per_op_ratio": 1.0
+      }
+    },
+    "membership_verification": {
+      "baseline": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 2.0,
+        "api_calls_breakdown_per_op": {
+          "get_chat_member": 1.0,
+          "send_message": 1.0
+        },
+        "latency_ms": {
+          "mean": 21.477116666665097,
+          "p50": 21.397999999862805,
+          "p95": 21.964610000304674,
+          "p99": 22.34594300007302,
+          "min": 21.004100000027393,
+          "max": 22.47739999984333
+        },
+        "cpu_ms_per_op": 0.0,
+        "tracemalloc_peak_kib": 22.5546875,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.06522499998936837,
+          "p50": 0.053950000165059464,
+          "p95": 0.11420000050748057,
+          "p99": 0.15089800001987916,
+          "min": 0.050999999984924216,
+          "max": 0.1903000002130284
+        },
+        "local_cpu_ms_per_op": 0.3125
+      },
+      "new": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 5.0,
+        "api_calls_breakdown_per_op": {
+          "get_chat_member": 4.0,
+          "send_message": 1.0
+        },
+        "latency_ms": {
+          "mean": 22.915416666607296,
+          "p50": 22.97050000015588,
+          "p95": 23.469975000080012,
+          "p99": 23.559888000499996,
+          "min": 22.274799999649986,
+          "max": 23.57520000077784
+        },
+        "cpu_ms_per_op": 0.5208333333333334,
+        "tracemalloc_peak_kib": 23.6953125,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.9158490000390884,
+          "p50": 0.8179500000551343,
+          "p95": 1.3377999999647727,
+          "p99": 1.5576590001819572,
+          "min": 0.6614999992962112,
+          "max": 1.6624999998384737
+        },
+        "local_cpu_ms_per_op": 0.9375
+      },
+      "comparison": {
+        "speedup_e2e": 0.9372343946057018,
+        "improvement_percent_e2e": -6.696895222320985,
+        "old_new_calls_per_op_ratio": 0.4
+      }
+    },
+    "forward_one_lecture": {
+      "baseline": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 2.0,
+        "api_calls_breakdown_per_op": {
+          "forward_message": 1.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 22.27437666676148,
+          "p50": 22.254900000007183,
+          "p95": 22.895399999788424,
+          "p99": 22.968830000081653,
+          "min": 21.70730000034382,
+          "max": 22.990000000390864
+        },
+        "cpu_ms_per_op": 1.0416666666666667,
+        "tracemalloc_peak_kib": 46.2529296875,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.711535000045842,
+          "p50": 0.6294499999057734,
+          "p95": 1.0264199997891408,
+          "p99": 2.1550519997254027,
+          "min": 0.5891999999221298,
+          "max": 2.437399999507761
+        },
+        "local_cpu_ms_per_op": 1.09375
+      },
+      "new": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 6.0,
+        "api_calls_breakdown_per_op": {
+          "forward_message": 1.0,
+          "get_chat_member": 4.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 33.16289666669642,
+          "p50": 33.20514999995794,
+          "p95": 34.08605000004172,
+          "p99": 34.64197799957219,
+          "min": 32.40060000007361,
+          "max": 34.7526999994443
+        },
+        "cpu_ms_per_op": 1.0416666666666667,
+        "tracemalloc_peak_kib": 24.90625,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.9002349999809667,
+          "p50": 0.8312499999192369,
+          "p95": 1.2197900005503468,
+          "p99": 1.4910560002772402,
+          "min": 0.6075999999666237,
+          "max": 1.5163999996730126
+        },
+        "local_cpu_ms_per_op": 1.25
+      },
+      "comparison": {
+        "speedup_e2e": 0.6716655933475905,
+        "improvement_percent_e2e": -48.883612604895596,
+        "old_new_calls_per_op_ratio": 0.3333333333333333
+      }
+    },
+    "forward_multiple_lectures": {
+      "baseline": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 4.0,
+        "api_calls_breakdown_per_op": {
+          "forward_message": 3.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 43.68644999998045,
+          "p50": 43.72689999991053,
+          "p95": 44.62244499991357,
+          "p99": 44.732636999715396,
+          "min": 42.24270000031538,
+          "max": 44.739799999661045
+        },
+        "cpu_ms_per_op": 0.0,
+        "tracemalloc_peak_kib": 46.4560546875,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.6809760000669485,
+          "p50": 0.6476500002463581,
+          "p95": 0.9073550000721297,
+          "p99": 1.0462469997037263,
+          "min": 0.6034000007275608,
+          "max": 1.0904999999183929
+        },
+        "local_cpu_ms_per_op": 0.9375
+      },
+      "new": {
+        "iterations": 30,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 6.0,
+        "api_calls_breakdown_per_op": {
+          "forward_messages": 1.0,
+          "get_chat_member": 4.0,
+          "reply_to": 1.0
+        },
+        "latency_ms": {
+          "mean": 33.07246333333751,
+          "p50": 33.07180000001608,
+          "p95": 33.845330000212925,
+          "p99": 34.01433500028361,
+          "min": 31.905900000310794,
+          "max": 34.04870000031224
+        },
+        "cpu_ms_per_op": 0.5208333333333334,
+        "tracemalloc_peak_kib": 26.3359375,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 34,
+        "next_user_id": 10033,
+        "local_processing_latency_ms": {
+          "mean": 0.9331920000022365,
+          "p50": 0.8477500000481086,
+          "p95": 1.2918550003178098,
+          "p99": 1.4668149995668505,
+          "min": 0.6262999995669816,
+          "max": 1.5376000001197099
+        },
+        "local_cpu_ms_per_op": 1.09375
+      },
+      "comparison": {
+        "speedup_e2e": 1.3209312399764275,
+        "improvement_percent_e2e": 24.295832384292353,
+        "old_new_calls_per_op_ratio": 0.6666666666666666
+      }
+    },
+    "concurrent_user_requests": {
+      "baseline": {
+        "users_per_batch": 8,
+        "batches": 5,
+        "total_requests": 40,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 5.0,
+        "latency_ms": {
+          "mean": 53.91032500001529,
+          "p50": 53.98665000029723,
+          "p95": 55.107199999747536,
+          "p99": 55.43778700005532,
+          "min": 51.85399999936635,
+          "max": 55.456000000049244
+        },
+        "batch_wall_ms": {
+          "mean": 58.883160000004864,
+          "min": 58.01340000016353,
+          "max": 60.15639999986888
+        },
+        "throughput_ops_per_sec": 135.86227369589776,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 70040,
+        "next_user_id": 70040
+      },
+      "new": {
+        "users_per_batch": 8,
+        "batches": 5,
+        "total_requests": 40,
+        "simulated_api_latency_ms": 10.0,
+        "api_calls_per_op": 5.0,
+        "latency_ms": {
+          "mean": 26.115525000045636,
+          "p50": 25.622799999837298,
+          "p95": 31.663550000348547,
+          "p99": 33.3475830003772,
+          "min": 22.92440000019269,
+          "max": 33.4725000002436
+        },
+        "batch_wall_ms": {
+          "mean": 32.154159999663534,
+          "min": 30.489700000543962,
+          "max": 37.501899999369925
+        },
+        "throughput_ops_per_sec": 248.80139926167294,
+        "errors": 0,
+        "error_rate": 0.0,
+        "next_update_id": 70040,
+        "next_user_id": 70040
+      },
+      "comparison": {
+        "speedup_e2e": 2.064301789832718,
+        "improvement_percent_e2e": 51.557470669972346,
+        "throughput_ratio": 1.8312765751187725
+      }
+    }
+  },
+  "warm_cache_repeat_user": {
+    "description": "Subject button 'خوارزميات عملي 📈' pressed 10 times by the same user (new engine cache TTL=60s)",
+    "requests": 10,
+    "baseline": {
+      "iterations": 10,
+      "simulated_api_latency_ms": 10.0,
+      "api_calls_per_op": 5.0,
+      "api_calls_breakdown_per_op": {
+        "get_chat_member": 4.0,
+        "reply_to": 1.0
+      },
+      "latency_ms": {
+        "mean": 53.75137999981234,
+        "p50": 53.56084999948507,
+        "p95": 54.63244999964445,
+        "p99": 54.67672999957358,
+        "min": 52.86060000071302,
+        "max": 54.687799999555864
+      },
+      "cpu_ms_per_op": 0.0,
+      "tracemalloc_peak_kib": 20.90625,
+      "errors": 0,
+      "error_rate": 0.0,
+      "next_update_id": 90010,
+      "next_user_id": 42
+    },
+    "new": {
+      "iterations": 10,
+      "simulated_api_latency_ms": 10.0,
+      "api_calls_per_op": 1.4,
+      "api_calls_breakdown_per_op": {
+        "get_chat_member": 0.4,
+        "reply_to": 1.0
+      },
+      "latency_ms": {
+        "mean": 12.093609999737964,
+        "p50": 10.845649999737361,
+        "p95": 18.37282999949822,
+        "p99": 23.177605999735533,
+        "min": 10.273699999743258,
+        "max": 24.378799999794865
+      },
+      "cpu_ms_per_op": 0.0,
+      "tracemalloc_peak_kib": 30.24609375,
+      "errors": 0,
+      "error_rate": 0.0,
+      "next_update_id": 90010,
+      "next_user_id": 42
+    },
+    "comparison": {
+      "speedup_e2e": 4.444610004868438,
+      "improvement_percent_e2e": 77.50083811842565,
+      "old_new_calls_per_op_ratio": 3.5714285714285716
+    }
+  },
+  "engine_build": {
+    "description": "Local build_engine() time (loads and validates data once, registers handlers)",
+    "repetitions": 20,
+    "mean_ms": 5.5947350000224105,
+    "p50_ms": 5.230650000157766,
+    "p95_ms": 7.503375000123926,
+    "min_ms": 4.9111999996966915,
+    "max_ms": 9.556800000609655
+  },
+  "temp_data_dir": "(removed)"
+}

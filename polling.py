@@ -1,8 +1,8 @@
-"""Local long-polling entry point.
+"""Local long-polling entry point (development / fallback only).
 
-Production traffic is served through the serverless webhook (`api/index.py`).
-Run this file only with a development/test bot token while the production
-webhook is untouched.
+Production traffic on Vercel is served by the serverless Flask webhook in
+`app.py` -> `csbot.webhook:app`. Run this file only with a development/test
+bot token while the production webhook is untouched.
 """
 
 from __future__ import annotations

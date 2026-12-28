@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 from conftest import CHANNEL_USERNAMES, FakeTelegram, FakeTelegramError
@@ -21,6 +22,35 @@ def test_checks_channels_concurrently_and_requires_all():
     assert result.is_member and not result.check_failed
     assert len(fake.membership_calls) == 4
     assert {channel for channel, _ in fake.membership_calls} == set(CHANNEL_USERNAMES)
+
+
+def test_reuses_bounded_executor_across_uncached_checks():
+    fake = FakeTelegram()
+    checker = MembershipChecker(fake, CHANNEL_USERNAMES, cache_ttl=0)
+    executor = checker._executor
+
+    assert executor is not None
+    assert checker.check(7).is_member
+    assert checker.check(8).is_member
+    assert checker._executor is executor
+    assert len(fake.membership_calls) == 8
+
+
+def test_shared_executor_allows_concurrent_users_to_check_channels():
+    fake = FakeTelegram()
+    barrier = threading.Barrier(32, timeout=3)
+
+    def side_effect(channel, user_id):
+        barrier.wait()
+        return SimpleNamespace(status="member")
+
+    fake.member_side_effect = side_effect
+    checker = MembershipChecker(fake, CHANNEL_USERNAMES, cache_ttl=0)
+    with ThreadPoolExecutor(max_workers=8) as callers:
+        results = list(callers.map(checker.check, range(8)))
+
+    assert all(result.is_member for result in results)
+    assert len(fake.membership_calls) == 32
 
 
 def test_non_member_reports_missing_channel_and_is_not_cached():

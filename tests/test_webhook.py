@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from conftest import TEST_SECRET
+from csbot.engine import build_engine
 from csbot.webhook import UpdateDeduplicator, create_app
 
 
@@ -136,6 +137,42 @@ def test_webhook_missing_secret_config_returns_500(engine, settings, test_logger
     response = post(client, payload(1, "/start"))
     assert response.status_code == 500
     assert response.get_json()["error"] == "server_misconfigured"
+
+
+def test_create_app_lazily_loads_settings_and_engine(settings, test_logger, fake_telegram):
+    calls = []
+
+    def load():
+        calls.append("settings")
+        return settings
+
+    def factory(effective_settings, **kwargs):
+        calls.append(("engine", kwargs.get("threaded")))
+        built = build_engine(effective_settings, threaded=False, logger=test_logger, sleep=lambda s: None)
+        fake_telegram.attach(built.bot)
+        return built
+
+    lazy_app = create_app(
+        None,
+        load_settings_fn=load,
+        engine_factory=factory,
+        logger=test_logger,
+    )
+    lazy_app.config.update(TESTING=True)
+    client = lazy_app.test_client()
+
+    # Health checks never initialize settings or the engine.
+    assert client.get("/health").status_code == 200
+    assert calls == []
+
+    # Unauthorized requests need settings only to validate the secret; no engine.
+    assert post(client, payload(1), secret="bad").status_code == 401
+    assert calls == ["settings"]
+
+    response = post(client, payload(2, "/about"))
+    assert response.status_code == 200
+    assert calls == ["settings", ("engine", False)]
+    assert len(fake_telegram.replies) == 1
 
 
 def test_deduplicator_ttl_and_capacity():

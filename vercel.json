@@ -1,8 +1,10 @@
 {
-  "rewrites": [
-    { "source": "/webhook", "destination": "/api/index" },
-    { "source": "/health", "destination": "/api/index" },
-    { "source": "/api/health", "destination": "/api/index" },
-    { "source": "/api/webhook", "destination": "/api/index" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 30,
+      "includeFiles": "data/**",
+      "excludeFiles": "{tests/**,baseline/**,scripts/**,reports/**,docs/**,htmlcov/**,.pytest_cache/**,**/__pycache__/**}"
+    }
+  }
 }

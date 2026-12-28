@@ -47,6 +47,27 @@ The original `config.py` in that commit does not parse because its channel ID as
 - `git diff --check`: reports the line-ending/trailing-whitespace issue noted above.
 - No automated behavior tests or realistic performance benchmark exist yet.
 
+## Refactor status (2026-12-28)
+
+- Replaced repeated redirect handlers with a data-driven `csbot/` engine and preserved the original keyboard labels/rows and content IDs.
+- Kept text-based routing because the existing UI uses Reply Keyboard buttons; Telegram `callback_data` requires inline buttons and would change the current keyboard interaction. This tradeoff is documented rather than silently changing the UI.
+- Removed only the dashed separator entries and the empty button mapping. Kept 93 `null` mappings (content not posted) and all valid legacy mappings.
+- Current mapping validation: 0 errors and 5 warnings (3 mapped buttons absent from current menus; 2 commands not linked to a button). These are retained rather than guessed or deleted.
+- `python -X utf8 -W ignore -m pytest -q --cov=csbot` passed: 85 tests, 93% line coverage in the latest recorded run. Tests use mocks; no Telegram messages were sent.
+- Mock benchmark: see `reports/PERFORMANCE.md`. It uses fixed simulated API delays and a same-machine baseline; it is not a real Telegram or Vercel measurement. Membership protection intentionally adds calls to content routes that were previously unprotected.
+- Membership checks now reuse a bounded executor (up to 32 workers, sized for eight concurrent four-channel checks) instead of creating a pool per update. A direct local A/B run showed lower latency/CPU under the tested 1- and 8-user mock workloads; the cap may queue checks above that concurrency and must be measured on Preview.
+- Static metrics: see `reports/METRICS.md`. The old `baseline/config.py` is invalid Python because channel assignments are blank and is excluded from parser-based metrics.
+- Vercel Flask entrypoint and configuration are present. No deployment, production webhook change, or real Telegram API test has been performed.
+- Remaining external checks: safe Preview deployment with a separate test bot, real Telegram connectivity from Vercel, channel permissions/post availability, live cold/warm timings, then explicit approval before Production.
+
+Regenerate reports from the repository root:
+
+```powershell
+python -X utf8 -W ignore scripts/benchmark.py
+python -X utf8 -W ignore -m pytest -q --cov=csbot --cov-report=json:reports/coverage.json
+python -X utf8 -W ignore scripts/metrics.py
+```
+
 ## Staged work plan
 
 1. Add mapping integrity checks and an isolated mock Telegram API test seam. Keep tests from sending real Telegram messages.

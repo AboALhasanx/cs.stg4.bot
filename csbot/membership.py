@@ -25,7 +25,8 @@ class MembershipChecker:
     """Checks whether a user is a member of every required channel.
 
     Positive results are cached for a short TTL to reduce Telegram API calls.
-    Negative results and failures are never cached.
+    Negative results and failures are never cached. A shared, bounded executor
+    reuses worker threads across requests and supports several concurrent users.
     """
 
     def __init__(
@@ -36,6 +37,7 @@ class MembershipChecker:
         cache_ttl: float = 60.0,
         max_cache_size: int = 1024,
         max_workers: int = 4,
+        max_concurrent_checks: int = 8,
         clock: Callable[[], float] = time.monotonic,
     ):
         self.bot = bot
@@ -43,9 +45,21 @@ class MembershipChecker:
         self.cache_ttl = max(0.0, float(cache_ttl))
         self.max_cache_size = max(0, int(max_cache_size))
         self.max_workers = max(1, min(int(max_workers), len(self.channels) or 1))
+        self.max_concurrent_checks = max(1, int(max_concurrent_checks))
         self._clock = clock
         self._cache: dict[int, float] = {}
         self._lock = threading.Lock()
+        # Reuse a bounded pool across checks for the lifetime of this engine.
+        # Leave room for several users to check all channels concurrently; a
+        # pool sized only to one user's channel count would serialize requests.
+        self._executor = (
+            ThreadPoolExecutor(
+                max_workers=self.max_workers * self.max_concurrent_checks,
+                thread_name_prefix="csbot-membership",
+            )
+            if len(self.channels) > 1
+            else None
+        )
 
     def _cached(self, user_id: int) -> bool:
         if self.cache_ttl <= 0 or self.max_cache_size <= 0:
@@ -92,18 +106,21 @@ class MembershipChecker:
         if len(self.channels) == 1:
             outcomes = [(self.channels[0], *self._check_channel(user_id, self.channels[0]))]
         else:
-            with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
-                futures = [
-                    (channel, pool.submit(self._check_channel, user_id, channel))
-                    for channel in self.channels
-                ]
-                outcomes = []
-                for channel, future in futures:
-                    try:
-                        ok, error_kind = future.result()
-                    except Exception as exc:  # pragma: no cover - defensive
-                        ok, error_kind = False, classify_error(exc).value
-                    outcomes.append((channel, ok, error_kind))
+            # The executor is created once in __init__ and is bounded to the
+            # channel count times the concurrent-user allowance; every request
+            # still waits for all of its own channel checks.
+            assert self._executor is not None
+            futures = [
+                (channel, self._executor.submit(self._check_channel, user_id, channel))
+                for channel in self.channels
+            ]
+            outcomes = []
+            for channel, future in futures:
+                try:
+                    ok, error_kind = future.result()
+                except Exception as exc:  # pragma: no cover - defensive
+                    ok, error_kind = False, classify_error(exc).value
+                outcomes.append((channel, ok, error_kind))
 
         failed_kinds = sorted({kind for _, ok, kind in outcomes if not ok and kind})
         if failed_kinds:

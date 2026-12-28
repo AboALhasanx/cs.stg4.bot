@@ -316,7 +316,11 @@ class BotEngine:
     # ------------------------------------------------------------------
     def _handle_content(self, message, command: str) -> None:
         posts = self.content.posts_for(command)
-        channel_id = channel_for_command(command, dict(self.settings.channel_ids))
+        channel_id = channel_for_command(
+            command,
+            dict(self.settings.channel_ids),
+            self.content.channel_key_for(command),
+        )
         if not posts or channel_id is None:
             self._reply(message, self.messages["not_post_yet"])
             return

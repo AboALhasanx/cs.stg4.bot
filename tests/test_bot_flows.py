@@ -226,8 +226,22 @@ def test_table_buttons_forward_pinned_schedule_posts(engine, fake_telegram):
     assert fake_telegram.forwards[-1]["message_id"] == 40
 
 
-def test_null_content_replies_not_posted_yet(engine, fake_telegram):
+def test_content_item_catalog_restores_missing_full_file(engine, fake_telegram):
     send_text(engine, "🌐 المادة في ملف واحد كاملة 📁")
+    assert fake_telegram.forwards == [
+        {
+            "type": "forward_message",
+            "chat_id": 42,
+            "from_chat_id": CHANNEL_IDS["cs_stg4_deleted"],
+            "message_id": 86,
+            "kwargs": {},
+        }
+    ]
+    assert fake_telegram.replies[-1]["text"] == get_catalog(engine)["messages"]["done_forward"]
+
+
+def test_inactive_content_item_still_reports_not_posted(engine, fake_telegram):
+    send_text(engine, "🐧 اسئلة وحلول 📝")
     assert fake_telegram.forwards == []
     assert fake_telegram.replies[-1]["text"] == get_catalog(engine)["messages"]["not_post_yet"]
 

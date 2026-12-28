@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .config import CHANNEL_ENV_VARS
+
 CHANNEL_MARKERS = (
     ("_full", "cs_stg4"),
     ("_lectures", "cs_stg4_onefile"),
@@ -16,6 +18,7 @@ CHANNEL_MARKERS = (
 CATALOG_FILE = "catalog.json"
 BUTTON_COMMAND_FILE = "terms_btn2cmd.json"
 COMMAND_POSTS_FILE = "terms_cmd2values.json"
+CONTENT_ITEMS_FILE = "content_items.json"
 
 
 class DataIntegrityError(ValueError):
@@ -233,15 +236,20 @@ class ContentStore:
         self,
         button_to_command: dict[str, str],
         command_to_posts: dict[str, tuple[int, ...] | None],
+        command_to_channel_keys: dict[str, str] | None = None,
     ):
         self.button_to_command = button_to_command
         self.command_to_posts = command_to_posts
+        self.command_to_channel_keys = command_to_channel_keys or {}
 
     def command_for_button(self, text: str) -> str | None:
         return self.button_to_command.get(text)
 
     def posts_for(self, command: str) -> tuple[int, ...] | None:
         return self.command_to_posts.get(command)
+
+    def channel_key_for(self, command: str) -> str | None:
+        return self.command_to_channel_keys.get(command)
 
 
 def _valid_post_id(value: Any) -> bool:
@@ -285,7 +293,68 @@ def load_content(data_dir: Path) -> ContentStore:
             )
             command_to_posts[command] = (value,)
 
-    return ContentStore(button_to_command, command_to_posts)
+    command_to_channel_keys: dict[str, str] = {}
+    items_path = data_dir / CONTENT_ITEMS_FILE
+    if items_path.exists():
+        raw_items = load_json_strict(items_path)
+        _require(isinstance(raw_items, list), "content_items.json must be a list")
+
+        # When the richer item catalog exists, its active flag is authoritative.
+        command_to_posts = {command: None for command in command_to_posts}
+        known_commands = set(button_to_command.values())
+        channel_keys_by_env = {name: key for key, name in CHANNEL_ENV_VARS.items()}
+        seen_commands: set[str] = set()
+
+        for index, item in enumerate(raw_items):
+            _require(isinstance(item, dict), f"content item {index} must be an object")
+            if item.get("active") is not True:
+                continue
+
+            post_ids = item.get("message_ids")
+            _require(
+                isinstance(post_ids, list)
+                and bool(post_ids)
+                and all(_valid_post_id(post_id) for post_id in post_ids),
+                f"active content item {index} must have positive message_ids",
+            )
+            raw_channel_key = item.get("channel_key")
+            channel_key = (
+                channel_keys_by_env.get(raw_channel_key)
+                if isinstance(raw_channel_key, str)
+                else None
+            )
+            _require(
+                channel_key is not None,
+                f"active content item {index} has an unknown channel_key",
+            )
+
+            command = item.get("command_key")
+            if not isinstance(command, str):
+                command = None
+            if command not in known_commands:
+                button_label = item.get("button_label")
+                if isinstance(button_label, str):
+                    command = button_to_command.get(button_label)
+                else:
+                    command = None
+            if command is None:
+                # The file may contain active records for buttons not present in
+                # this bot revision. Keep them in the source file, but don't route
+                # them until their buttons are added to the catalog.
+                continue
+            _require(
+                command not in seen_commands,
+                f"duplicate active content item for command {command!r}",
+            )
+            seen_commands.add(command)
+            command_to_posts[command] = tuple(post_ids)
+            command_to_channel_keys[command] = channel_key
+
+    return ContentStore(
+        button_to_command,
+        command_to_posts,
+        command_to_channel_keys,
+    )
 
 
 class IntegrityReport:
@@ -364,8 +433,12 @@ def validate_mappings(catalog: dict[str, Any], content: ContentStore) -> Integri
     return IntegrityReport(errors, warnings, stats)
 
 
-def channel_for_command(command: str, channel_ids: dict[str, int]) -> int | None:
-    key = channel_key_for_command(command)
+def channel_for_command(
+    command: str,
+    channel_ids: dict[str, int],
+    explicit_channel_key: str | None = None,
+) -> int | None:
+    key = explicit_channel_key or channel_key_for_command(command)
     if key is None:
         return None
     return channel_ids.get(key)

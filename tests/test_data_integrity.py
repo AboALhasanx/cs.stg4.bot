@@ -47,14 +47,18 @@ def test_mapping_counts_and_stats():
     assert report.stats == {
         "buttons_mapped": 124,
         "commands_total": 126,
-        "commands_with_content": 33,
-        "commands_null": 93,
+        "commands_with_content": 104,
+        "commands_null": 22,
         "unlinked_commands": 2,
         "orphan_button_mappings": 3,
     }
     assert len(report.warnings) == 5
     assert content.posts_for("algo_lab_old") == (44,)
-    assert content.posts_for("webprogramming_full") is None
+    assert content.posts_for("webprogramming_full") == (86,)
+    assert content.channel_key_for("webprogramming_full") == "cs_stg4_deleted"
+    assert content.posts_for("algo_theo_full") == (84,)
+    assert content.channel_key_for("algo_theo_full") == "cs_stg4_deleted"
+    assert content.posts_for("operation_systems_theo_qa_lectures") is None
     assert content.posts_for("missing_command") is None
     assert content.command_for_button("📈 مادة السنة السابقة 🕐") == "algo_lab_old"
 
@@ -95,6 +99,7 @@ def test_channel_id_resolution():
     assert channel_for_command("algo_lab_old", ids) == 3
     assert channel_for_command("algo_theo_ar_lectures", ids) == 2
     assert channel_for_command("unknown", ids) is None
+    assert channel_for_command("webprogramming_full", ids, "cs_stg4_deleted") == 3
 
 
 def test_validation_reports_missing_command_and_bad_button():
